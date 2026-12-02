@@ -27,5 +27,10 @@ The blog and readable historical page use the bundled Inter Latin font under
 `assets/fonts/Inter-OFL.txt`. Do not edit the byte-for-byte historical `.txt`
 snapshot merely to remove its old external links.
 
+The homepage serves its own video and images from `assets/`. `home.js` starts the
+silent clips only while they are on screen, and leaves them still for visitors
+who ask for reduced motion or data saving. The full Quest demo plays in place
+when a visitor presses play. See [the media notes](assets/README.md) for provenance.
+
 Run `node --test tests/*.test.mjs`. Preview with a static server; blog post
 generation still uses the existing GitHub Pages/Jekyll workflow.

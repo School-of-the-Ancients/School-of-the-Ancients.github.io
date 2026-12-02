@@ -40,3 +40,18 @@ Their figures are frames taken from that recording, scaled to 1600 px wide, and 
 Text, diagrams and layout were produced with AI assistance from the project's own documentation and the recording. The rendered pages were checked before publication. The creator authorized publication to the project website on December 1, 2026.
 
 Their use does not change existing source, avatar, recording, or third-party rights. See [the website rights notice](../RIGHTS.md). No blanket asset license is added. Works cited in the report's reference list remain with their rights holders.
+
+## Quest lesson footage
+
+`quest/` holds footage from the public contest recording of a Meta Quest 3 lesson (2:59, 1920 × 1080). The creator recorded it in their own room and decided on December 1, 2026 to show it on the homepage.
+
+- `quest/lesson.mp4` is the whole recording with its sound, re-encoded to 1280 × 720 H.264 (about 27 MB). Nothing was cut or added. The recording itself shortens the wait while the exhibit is built and replays the closing review from the saved lesson; it says so on screen.
+- `quest/hero-loop.mp4` is a silent 14-second montage of four moments from that recording (from 0:21, 1:00, 2:17 and 1:40), scaled to 960 × 540 with short cross-fades. `quest/hero.webp` is its first frame, from 1:41.
+- `quest/step-*.webp` are six stills from 0:07, 0:25, 0:38, 1:07, 2:19 and 2:42, scaled to 800 × 450. `quest/lesson-poster.webp` is the frame at 0:21.
+- `quest/share.jpg` is the 1:41 frame cropped to 1200 × 630 for link previews.
+
+The footage shows the creator's room in passthrough, an AI portrayal named for Harold R. Kaufman, the spacecraft exhibit built in that lesson and the lesson's on-screen panels, including lines of the conversation. The homepage labels the portrayal beside the clip. The demo has no captions yet.
+
+The timings on the homepage (25–34 seconds for the professor, 98–203 seconds for a new exhibit) and the test count come from the project's November 2026 checkpoint notes, as in the technical report. They are not measurements of this recording.
+
+The earlier deferral of the archived Tesla prototype recording still stands; this section covers only the November 2026 contest recording. Its use does not change existing source, avatar, recording, or third-party rights. See [the website rights notice](../RIGHTS.md). No blanket asset license is added.

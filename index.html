@@ -13,15 +13,17 @@ This notice does not override existing rights, licenses, or legal exceptions.
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>School of the Ancients — AI Learning in Browser, AR &amp; VR</title>
-  <meta name="description" content="Watch a Quest AR demo and two browser lesson clips. School of the Ancients works in desktop and mobile browsers and in AR on Meta Quest 3. Playable access is by invitation." />
+  <meta name="description" content="Ask a question. An AI professor answers out loud while a 3D exhibit is built for it in your room on Meta Quest 3, or in a desktop or mobile browser. Watch the 3-minute demo. Playable access is by invitation." />
   <link rel="canonical" href="https://schooloftheancients.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="School of the Ancients" />
   <meta property="og:title" content="School of the Ancients — AI Learning in Browser, AR &amp; VR" />
-  <meta property="og:description" content="See Leonardo’s aerial screw and Faraday’s generator in motion. Explore the invitation-only School in a desktop or mobile browser, or in AR on Meta Quest 3." />
+  <meta property="og:description" content="Watch a Quest 3 lesson: a spoken question, an AI professor in the room, and a 3D exhibit you can point at. Playable access is by invitation." />
   <meta property="og:url" content="https://schooloftheancients.com/" />
-  <meta property="og:image" content="https://schooloftheancients.com/assets/vesper-spacecraft.webp" />
-  <meta property="og:image:alt" content="Vesper, a solar-electric spacecraft from the School Library" />
+  <meta property="og:image" content="https://schooloftheancients.com/assets/quest/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="An AI professor points to a spacecraft exhibit in a living room, seen through a Meta Quest 3." />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
   {
@@ -48,6 +50,7 @@ This notice does not override existing rights, licenses, or legal exceptions.
   <!-- Existing consent-based analytics. No new tracking is introduced. -->
   <script defer src="/analytics-config.js"></script>
   <script defer src="/analytics.js"></script>
+  <script defer src="/home.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -58,8 +61,8 @@ This notice does not override existing rights, licenses, or legal exceptions.
         <span>School of<br>the Ancients<small>A new way to explore ideas</small></span>
       </a>
       <nav aria-label="Main navigation">
-        <a class="desktop-link" href="#how-it-works">The experience</a>
-        <a class="desktop-link" href="#lesson-clips">Lesson clips</a>
+        <a class="desktop-link" href="#how-it-works">The lesson</a>
+        <a class="desktop-link" href="#lesson-clips">Library</a>
         <a class="desktop-link" href="#status">Where we are</a>
         <a class="desktop-link" href="/blog/">Journal</a>
         <a class="button primary" href="#early-access" data-analytics-event="waitlist_interest" data-analytics-location="header">Join the waitlist <span aria-hidden="true">↗</span></a>
@@ -68,50 +71,124 @@ This notice does not override existing rights, licenses, or legal exceptions.
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
         <div>
-          <h1 id="hero-title">Can sunlight power <em>a spaceship?</em></h1>
-          <p class="lead">Bring a question like this to an AI professor, or choose a finished exhibit from the School Library. Explore it in a desktop or mobile browser, or point to its parts with your hands in AR on Meta Quest 3.</p>
+          <p class="hero-question">“Can sunlight power a spaceship?”</p>
+          <h1 id="hero-title">Ask a question. <em>See it built in your room.</em></h1>
+          <p class="lead">An AI professor answers out loud while a 3D exhibit is built for your question. Walk around it and point to its parts with your hands in mixed reality on Meta Quest 3, or explore it in a desktop or mobile browser.</p>
           <div class="actions">
-            <a class="button primary" href="#early-access" data-analytics-event="waitlist_interest" data-analytics-location="hero">Join the waitlist <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://devpost.com/software/school-of-the-ancients-t275sh">Watch the 2:59 Quest demo on Devpost <span aria-hidden="true">↗</span></a>
+            <a class="button primary" href="#demo" data-play-demo data-analytics-event="demo_click" data-analytics-location="hero"><span aria-hidden="true">▶</span> Watch the 3-minute demo</a>
+            <a class="button secondary" href="#early-access" data-analytics-event="waitlist_interest" data-analytics-location="hero">Join the waitlist</a>
           </div>
           <p class="note">The playable build is invitation-only. Anyone can watch the demo or <a href="#lesson-clips">preview two browser lessons</a>.</p>
         </div>
-        <figure class="exhibit-preview">
-          <div class="exhibit-image"><img src="/assets/vesper-spacecraft.webp" width="1080" height="680" fetchpriority="high" alt="Vesper’s two blue solar-panel wings flank the hull, with two thrusters at the rear."></div>
-          <figcaption>
-            <span class="eyebrow">From the School Library</span><h2>Vesper</h2>
-            <p>A fictional solar-electric spacecraft. Explore two questions from its lesson.</p>
-            <details><summary>What do the solar panels supply?</summary><p>They turn sunlight into electricity. On this ship, that electricity powers the thrusters.</p></details>
-            <details><summary>Why does the ship also carry xenon?</summary><p>Xenon is the propellant. The thrusters accelerate charged xenon out the back, pushing the ship forward.</p></details>
-          </figcaption>
+        <figure class="hero-film">
+          <div class="film-frame">
+            <video controls muted loop playsinline preload="none" data-autoloop data-clip-name="Quest lesson clip" width="960" height="540" poster="/assets/quest/hero.webp" aria-label="Silent 14-second clip from a Meta Quest 3 lesson. An AI professor stands in a living room, a spacecraft model is built on a table, and the professor and the learner point to its parts.">
+              <source src="/assets/quest/hero-loop.mp4" type="video/mp4">
+            </video>
+            <span class="film-tag">Recorded on Meta Quest 3</span>
+          </div>
+          <figcaption>A lesson in the creator’s room. The professor is an AI portrayal named for ion-thruster pioneer Harold R. Kaufman, not his voice or a recording of him. <a href="#notes">More notes</a></figcaption>
         </figure>
       </section>
-      <div class="experience-strip" aria-label="Prototype capabilities">
-        <span><i aria-hidden="true">◌</i><strong>A professor to talk with</strong> Text &amp; voice</span>
-        <span><i aria-hidden="true">◇</i><strong>An idea to explore</strong> 3D exhibits</span>
-        <span><i aria-hidden="true">↗</i><strong>A world to step into</strong> Browser · AR · VR</span>
-      </div>
+      <ul class="proof" aria-label="What the current build does">
+        <li><strong>25–34 s</strong>from a question to a professor in the room</li>
+        <li><strong>98–203 s</strong>to build a new 3D exhibit; saved ones skip the build</li>
+        <li><strong>Bare hands</strong>point and pinch on Quest 3, no controllers needed</li>
+        <li><strong>2,000+</strong>automated tests behind the current build</li>
+      </ul>
+      <p class="proof-note">Timings are from three new lessons on the hosted build in November 2026. The <a href="/assets/school-of-the-ancients-technical-report.pdf">technical report (PDF)</a> has the details.</p>
+      <section class="section lesson-story" id="how-it-works" aria-labelledby="experience-title">
+        <div class="section-intro">
+          <div><span class="eyebrow">Inside a lesson</span><h2 id="experience-title">From a spoken question to an exhibit you can point at</h2></div>
+          <p>In the Quest demo, a learner asks for a ship with solar wings and an ion engine. Here’s how the question becomes a lesson.</p>
+        </div>
+        <div class="demo-block" id="demo">
+          <figure class="demo-film">
+            <video id="demo-video" controls playsinline preload="none" width="1280" height="720" poster="/assets/quest/lesson-poster.webp" aria-label="The full Quest demo, 2 minutes 59 seconds, with sound">
+              <source src="/assets/quest/lesson.mp4" type="video/mp4">
+              <a href="/assets/quest/lesson.mp4">Download the Quest demo (MP4, 27 MB)</a>.
+            </video>
+          </figure>
+          <div class="demo-notes">
+            <span class="eyebrow">The full demo · 2:59 · with sound</span>
+            <p class="demo-lede">One lesson on a Meta Quest 3, from the first question to the finished quest.</p>
+            <p>The recording shortens the wait while the exhibit is built, and the closing review is replayed from the saved lesson. There are no captions yet; the six steps below cover the same lesson.</p>
+            <a class="text-link" href="https://devpost.com/software/school-of-the-ancients-t275sh">View the competition entry <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <ol class="story">
+          <li>
+            <img src="/assets/quest/step-ask.webp" width="800" height="450" loading="lazy" alt="A floating panel in a living room reads “Ask anything of any historical figure.”">
+            <h3>Ask out loud</h3>
+            <p>Speak or type your own question. For a ready-made start, open a finished exhibit from the School Library with its original question.</p>
+            <button type="button" class="jump" data-seek="0" hidden>Play from 0:00</button>
+          </li>
+          <li>
+            <img src="/assets/quest/step-professor.webp" width="800" height="450" loading="lazy" alt="An AI professor avatar in a dark coat stands in the living room beside a conversation panel.">
+            <h3>A professor arrives</h3>
+            <p>An AI portrayal of a historical figure appears in your room and answers by voice. Across three new lessons this took 25 to 34 seconds.</p>
+            <button type="button" class="jump" data-seek="18" hidden>Play from 0:18</button>
+          </li>
+          <li>
+            <img src="/assets/quest/step-build.webp" width="800" height="450" loading="lazy" alt="A glowing teal placeholder sits on a table under a “Building your display” label.">
+            <h3>The exhibit is built</h3>
+            <p>A glowing placeholder marks the spot while Blender makes the model. While a new model is being built, the professor can ask what you expect to see.</p>
+            <button type="button" class="jump" data-seek="36" hidden>Play from 0:36</button>
+          </li>
+          <li>
+            <img src="/assets/quest/step-exhibit.webp" width="800" height="450" loading="lazy" alt="A small spacecraft with blue solar wings rests on the table. A label reads “Professor: Rear engine, gridded xenon ion thruster.”">
+            <h3>It lands on the table</h3>
+            <p>The finished model replaces the placeholder on a lesson table anchored to your floor. New exhibits took 98 to 203 seconds. Walk around it and look closer.</p>
+            <button type="button" class="jump" data-seek="62" hidden>Play from 1:02</button>
+          </li>
+          <li>
+            <img src="/assets/quest/step-point.webp" width="800" height="450" loading="lazy" alt="The professor’s arm and the learner’s hand both point at the spacecraft’s xenon tank. Labels name the part each one has picked.">
+            <h3>Point at a part</h3>
+            <p>Pinch to select a part and ask how it works. The professor points too, and each pointer is labelled with the part it has picked.</p>
+            <button type="button" class="jump" data-seek="88" hidden>Play from 1:28</button>
+          </li>
+          <li>
+            <img src="/assets/quest/step-review.webp" width="800" height="450" loading="lazy" alt="A panel beside the professor reads “Goal complete, +35 XP, Level up, Level 4.”">
+            <h3>Explain it, then choose what’s next</h3>
+            <p>Explain what you notice in your own words. The lesson tracks objectives across the conversation, awards XP, and offers follow-up questions based on what you explored.</p>
+            <button type="button" class="jump" data-seek="160" hidden>Play from 2:40</button>
+          </li>
+        </ol>
+      </section>
       <section class="section lesson-gallery" id="lesson-clips" aria-labelledby="lesson-clips-title">
         <div class="section-intro">
-          <h2 id="lesson-clips-title">Exhibits in motion</h2>
-          <p>Two short, silent recordings from School Library lessons in the desktop browser.</p>
+          <div><span class="eyebrow">From the School Library</span><h2 id="lesson-clips-title">Exhibits in motion</h2></div>
+          <p>Three finished exhibits. The two clips are short, silent recordings from School Library lessons in the desktop browser.</p>
         </div>
-        <div class="lesson-films">
-          <figure>
-            <video controls playsinline muted preload="none" width="672" height="504" poster="/assets/lessons/aerial-screw.webp" aria-labelledby="aerial-screw-title" aria-describedby="aerial-screw-description">
-              <source src="/assets/lessons/aerial-screw.mp4" type="video/mp4">
-              <a href="/assets/lessons/aerial-screw.mp4">Watch the aerial screw clip</a>.
-            </video>
+        <div class="library">
+          <figure class="exhibit-preview">
+            <div class="exhibit-image"><img src="/assets/vesper-spacecraft.webp" width="1080" height="680" loading="lazy" alt="Vesper’s two blue solar-panel wings flank the hull, with two thrusters at the rear."></div>
+            <figcaption>
+              <h3>Vesper</h3>
+              <p>A fictional solar-electric spacecraft. Explore two questions from its lesson.</p>
+              <details><summary>What do the solar panels supply?</summary><p>They turn sunlight into electricity. On this ship, that electricity powers the thrusters.</p></details>
+              <details><summary>Why does the ship also carry xenon?</summary><p>Xenon is the propellant. The thrusters accelerate charged xenon out the back, pushing the ship forward.</p></details>
+            </figcaption>
+          </figure>
+          <figure class="clip">
+            <div class="film-frame">
+              <video controls playsinline muted loop preload="none" data-autoloop data-clip-name="aerial screw clip" width="672" height="504" poster="/assets/lessons/aerial-screw.webp" aria-labelledby="aerial-screw-title" aria-describedby="aerial-screw-description">
+                <source src="/assets/lessons/aerial-screw.mp4" type="video/mp4">
+                <a href="/assets/lessons/aerial-screw.mp4">Watch the aerial screw clip</a>.
+              </video>
+            </div>
             <figcaption>
               <h3 id="aerial-screw-title">Could Leonardo’s spinning sail lift its crew?</h3>
               <p id="aerial-screw-description">The crew turns a shaft beneath the aerial screw. The professor’s purple pointer picks out the linen sail that winds around it.</p>
             </figcaption>
           </figure>
-          <figure>
-            <video controls playsinline muted preload="none" width="720" height="540" poster="/assets/lessons/faraday-generator.webp" aria-labelledby="faraday-title" aria-describedby="faraday-description">
-              <source src="/assets/lessons/faraday-generator.mp4" type="video/mp4">
-              <a href="/assets/lessons/faraday-generator.mp4">Watch the generator clip</a>.
-            </video>
+          <figure class="clip">
+            <div class="film-frame">
+              <video controls playsinline muted loop preload="none" data-autoloop data-clip-name="generator clip" width="720" height="540" poster="/assets/lessons/faraday-generator.webp" aria-labelledby="faraday-title" aria-describedby="faraday-description">
+                <source src="/assets/lessons/faraday-generator.mp4" type="video/mp4">
+                <a href="/assets/lessons/faraday-generator.mp4">Watch the generator clip</a>.
+              </video>
+            </div>
             <figcaption>
               <h3 id="faraday-title">Does the magnet have to move?</h3>
               <p id="faraday-description">A red-and-blue magnet turns inside a fixed copper coil in Faraday’s generator. Follow the wire from the coil to the lamp on the right.</p>
@@ -119,24 +196,26 @@ This notice does not override existing rights, licenses, or legal exceptions.
           </figure>
         </div>
       </section>
-      <section class="section" id="how-it-works" aria-labelledby="experience-title">
-        <div class="section-intro">
-          <div><h2 id="experience-title">Inside a lesson</h2></div>
-          <p>In the Quest demo, a learner asks for a ship with solar wings and an ion engine. Here’s how the question becomes a lesson.</p>
-        </div>
-        <div class="steps">
-          <article class="step"><h3>Choose where to start</h3><p>Ask your own question by text or live voice. For a ready-made starting point, browse the School Library and open an exhibit with its original question.</p></article>
-          <article class="step"><h3>Inspect the exhibit</h3><p>While a new model is being built, the professor can ask what you expect to see. Once it arrives, turn it around, select a part, and ask how it works.</p></article>
-          <article class="step"><h3>Choose the next question</h3><p>Explain what you notice in your own words. The lesson tracks objectives across the conversation, awards XP, and offers follow-up questions based on what you explored.</p></article>
-        </div>
-        <p class="learning-note">Professors are AI portrayals inspired by historical figures, not authentic voices or recordings. The project is not affiliated with or endorsed by those people, their estates, or associated institutions. AI explanations and generated exhibits can need correction. Learning outcomes have not been independently established. Exhibit preparation takes time; this is a working prototype.</p>
-      </section>
       <section class="field-note" aria-labelledby="platform-title">
-        <div><span class="eyebrow">The world behind the lesson</span><h2 id="platform-title">How an exhibit reaches your room</h2></div>
-        <div><p>When a learner requests a new exhibit, our dynamic creation platform sends the design to Blender and brings the finished model into the same lesson.</p><p>The professor can respond to a selected part. On a compatible Quest headset, a saved lesson can also restore the exhibit’s position when it recognizes the room.</p><p>The technical report follows the Quest demo lesson from the spoken question to the finished exhibit.</p><div class="actions"><a class="text-link" href="/assets/school-of-the-ancients-technical-report.pdf">Read the technical report (PDF) <span aria-hidden="true">↗</span></a><a class="text-link" href="/assets/school-of-the-ancients-slides.pdf">See the overview slides (PDF) <span aria-hidden="true">↗</span></a><a class="text-link" href="#how-it-works">Explore the learning experience <span aria-hidden="true">↑</span></a></div></div>
+        <div>
+          <span class="eyebrow">The world behind the lesson</span><h2 id="platform-title">How an exhibit reaches your room</h2>
+          <p>When a learner requests a new exhibit, our dynamic creation platform sends the design to Blender and brings the finished model into the same lesson.</p>
+          <p>The professor can respond to a selected part. On a compatible Quest headset, a saved lesson can also restore the exhibit’s position when it recognizes the room.</p>
+        </div>
+        <div>
+          <ol class="pipeline">
+            <li><strong>Search the Library</strong>A saved exhibit that matches is reused, and the build is skipped.</li>
+            <li><strong>Research</strong>Facts are gathered with citations, which the learner sees as source links.</li>
+            <li><strong>Blueprint</strong>The design lists every part by name, so the professor has something to point to.</li>
+            <li><strong>Build</strong>Blender makes the parts, materials and animation.</li>
+            <li><strong>Check and place</strong>The file and its animation are checked before the model is placed, then reviewed by sight.</li>
+          </ol>
+          <p>The technical report follows the Quest demo lesson from the spoken question to the finished exhibit.</p>
+          <div class="actions"><a class="text-link" href="/assets/school-of-the-ancients-technical-report.pdf">Read the technical report (PDF) <span aria-hidden="true">↗</span></a><a class="text-link" href="/assets/school-of-the-ancients-slides.pdf">See the overview slides (PDF) <span aria-hidden="true">↗</span></a><a class="text-link" href="#how-it-works">Explore the learning experience <span aria-hidden="true">↑</span></a></div>
+        </div>
       </section>
       <section class="section availability" id="status" aria-labelledby="status-title">
-        <div><span class="eyebrow">Current access</span><h2 id="status-title">Try the School by invitation</h2><p class="intro">We submitted the working build to the Meta VR Start Developer Competition in November 2026. The public demo follows one learner on Quest. Join the waitlist for future invitations and project updates.</p><a class="text-link" href="https://devpost.com/software/school-of-the-ancients-t275sh">View the competition entry <span aria-hidden="true">↗</span></a></div>
+        <div><span class="eyebrow">Current access</span><h2 id="status-title">Try the School by invitation</h2><p class="intro">We submitted the working build to the Meta VR Start Developer Competition in November 2026. The public demo follows one learner on Quest. Join the waitlist for future invitations and project updates.</p><div class="actions"><a class="text-link" href="#demo" data-play-demo data-analytics-event="demo_click" data-analytics-location="status">Watch the demo <span aria-hidden="true">↑</span></a><a class="text-link" href="https://devpost.com/software/school-of-the-ancients-t275sh">View the competition entry <span aria-hidden="true">↗</span></a></div></div>
         <div>
           <ul class="status-list">
             <li><strong>School Library</strong>Open a finished demonstration or build a fresh exhibit with your current settings.</li>
@@ -147,11 +226,19 @@ This notice does not override existing rights, licenses, or legal exceptions.
           <details id="original-roadmap"><summary>How this connects to the original vision</summary><p>The <a href="/history/original-vision.html">original vision</a> describes historical mentors, Socratic dialogue and immersive learning. In the current prototype:</p><ul><li>The core world loader, historical mentor engine and guided dialogue are implemented.</li><li>Quests, XP, levels and achievements exist; unlockable mentors remain future work.</li><li>The School Library shares starting questions and saved exhibits. Each learner keeps their own progress.</li><li>Multiplayer classrooms are planned.</li></ul><p>Implemented means present in the prototype, with quality and device testing ongoing.</p></details>
         </div>
       </section>
+      <section class="notes" id="notes" aria-labelledby="notes-title">
+        <h2 id="notes-title">Good to know</h2>
+        <ul>
+          <li>Professors are AI portrayals inspired by historical figures, not authentic voices or recordings. The project is not affiliated with or endorsed by those people, their estates, or associated institutions.</li>
+          <li>AI explanations and generated exhibits can need correction. Learning outcomes have not been independently established.</li>
+          <li>Exhibit preparation takes time; this is a working prototype.</li>
+        </ul>
+      </section>
       <section class="waitlist" id="early-access" aria-labelledby="waitlist-title">
         <div><span class="eyebrow status-dot">For the curious</span><h2 id="waitlist-title">Join the early-access waitlist</h2><p class="intro">Join the waitlist for early-access invitations and occasional project updates. Bring your questions. We’ll let you know as the next stage opens up.</p><p class="small-print">Signups are collected through Tally and stored in a private Google Sheet. They are used only for these updates and are not shared publicly. You can opt out by replying to any email or asking to be removed. Read our <a href="/privacy/">privacy notice</a> before signing up. Optional Google Analytics runs only with your consent; change that choice under Analytics preferences.</p></div>
-        <div>
-          <label for="waitlist-age">Your age range</label>
-          <select id="waitlist-age" aria-describedby="waitlist-age-note"><option value="">Choose your age range</option><option value="under18">Under 18</option><option value="18+">18 or older</option></select>
+        <div class="waitlist-form">
+          <div class="field"><label for="waitlist-age">Your age range</label>
+          <select id="waitlist-age" aria-describedby="waitlist-age-note"><option value="">Choose your age range</option><option value="under18">Under 18</option><option value="18+">18 or older</option></select></div>
           <p id="waitlist-age-note" role="status">You must be 18 or older to join the waitlist or create a School account.</p>
           <p id="waitlist-disclosure">The signup form is hosted by Tally. Loading it connects your browser to Tally, which receives connection information such as your IP address. This choice is separate from optional website analytics.</p>
           <button class="button primary" id="load-waitlist" type="button" disabled aria-controls="waitlist-embed">Load signup form</button>
