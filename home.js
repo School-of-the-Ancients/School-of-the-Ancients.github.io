@@ -80,14 +80,14 @@
   for (const link of document.querySelectorAll('a[data-play-demo]')) {
     link.addEventListener('click', () => playDemo());
   }
-  // Each storyboard step can start the demo at its own moment.
-  for (const button of document.querySelectorAll('button[data-seek]')) {
-    const seconds = Number(button.getAttribute('data-seek'));
+  // Each step starts the demo at its own moment. Without this script it is a link to the player.
+  for (const step of document.querySelectorAll('[data-seek]')) {
+    const seconds = Number(step.getAttribute('data-seek'));
     if (!Number.isFinite(seconds)) continue;
-    button.hidden = false;
-    button.addEventListener('click', () => {
+    step.addEventListener('click', event => {
+      event.preventDefault();
       playDemo(seconds);
-      demo.scrollIntoView?.({block: 'center', behavior: reduceMotion ? 'auto' : 'smooth'});
+      demo.scrollIntoView?.({block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth'});
     });
   }
 })();
