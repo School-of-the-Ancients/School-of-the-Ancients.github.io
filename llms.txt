@@ -10,7 +10,7 @@ Lesson conversations, objectives, and saved adventures are scoped to the learner
 - language: en
 - category: Experimental AI-assisted immersive learning
 - keywords: immersive learning, AI professors, historical mentors, 3D exhibits, augmented reality, virtual reality
-- last_updated: 2026-11-18
+- last_updated: 2026-12-01
 
 ## Main pages
 
@@ -24,6 +24,8 @@ Lesson conversations, objectives, and saved adventures are scoped to the learner
 
 - [Browser lesson clips](https://schooloftheancients.com/#lesson-clips) — Silent desktop recordings of Leonardo’s aerial screw and Faraday’s generator.
 - [2026 Meta VR Start Developer Competition entry](https://devpost.com/software/school-of-the-ancients-t275sh) — Public three-minute Quest demonstration and project story.
+- [Technical report (PDF)](https://schooloftheancients.com/assets/school-of-the-ancients-technical-report.pdf) — How the Quest 3 mixed reality lesson works: the WebXR runtime, the AI professor, the exhibit pipeline, part-level pointing, current limits and future work.
+- [Overview slides (PDF)](https://schooloftheancients.com/assets/school-of-the-ancients-slides.pdf) — Fifteen slides covering the same material.
 - [School of the Ancients on GitHub](https://github.com/School-of-the-Ancients): Organization and public repository links.
 - [Website rights and reuse](https://github.com/School-of-the-Ancients/School-of-the-Ancients.github.io/blob/main/RIGHTS.md): Ownership, third-party material, and how to ask for permission.
 
