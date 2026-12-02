@@ -23,6 +23,7 @@ Lesson conversations, objectives, and saved adventures are scoped to the learner
 ## Demonstrations and development
 
 - [Browser lesson clips](https://schooloftheancients.com/#lesson-clips) — Silent desktop recordings of Leonardo’s aerial screw and Faraday’s generator.
+- [Quest demo on the homepage](https://schooloftheancients.com/#demo) — The full 2:59 Meta Quest 3 lesson with sound, and six captioned steps from it.
 - [2026 Meta VR Start Developer Competition entry](https://devpost.com/software/school-of-the-ancients-t275sh) — Public three-minute Quest demonstration and project story.
 - [Technical report (PDF)](https://schooloftheancients.com/assets/school-of-the-ancients-technical-report.pdf) — How the Quest 3 mixed reality lesson works: the WebXR runtime, the AI professor, the exhibit pipeline, part-level pointing, current limits and future work.
 - [Overview slides (PDF)](https://schooloftheancients.com/assets/school-of-the-ancients-slides.pdf) — Fifteen slides covering the same material.

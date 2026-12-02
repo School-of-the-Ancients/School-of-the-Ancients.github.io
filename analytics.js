@@ -79,17 +79,22 @@
       const css = document.createElement("style");
       css.id = cssId;
       css.textContent = `
-        .sota-analytics-banner{position:fixed;z-index:9999;bottom:16px;left:16px;right:16px;
-          max-width:560px;margin:auto;border:1px solid #8b5cf6;border-radius:14px;
-          background:#141b35;color:#f3f4f6;padding:18px 20px;
-          box-shadow:0 12px 40px #0009;font:15px/1.5 system-ui,-apple-system,sans-serif}
-        .sota-analytics-banner p{color:#d1d5db;margin:0 0 13px}
-        .sota-analytics-banner strong{display:block;margin-bottom:6px}
-        .sota-analytics-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
-        .sota-analytics-actions button{font:inherit;cursor:pointer;border-radius:8px;
-          padding:8px 14px;border:1px solid #a78bfa;color:#f3f4f6;background:transparent}
-        .sota-analytics-actions .allow{background:#a78bfa;color:#130b2b;font-weight:700}
-        .sota-analytics-actions button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+        /* A compact card in the corner, clear of the page's first buttons.
+           Pages may set the --consent-* colours; the defaults suit the dark history page. */
+        .sota-analytics-banner{position:fixed;z-index:9999;right:16px;bottom:16px;
+          width:min(380px,calc(100% - 32px));border:1px solid var(--consent-edge,#8b5cf6);
+          border-radius:var(--consent-radius,14px);background:var(--consent-bg,#141b35);
+          color:var(--consent-ink,#f3f4f6);padding:16px 18px;box-shadow:0 14px 40px -12px #0009;
+          font:13px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+        .sota-analytics-banner p{color:var(--consent-soft,#d1d5db);margin:0 0 12px}
+        .sota-analytics-banner strong{display:block;margin-bottom:5px;font-size:14px}
+        .sota-analytics-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+        .sota-analytics-actions button{font:inherit;font-weight:600;cursor:pointer;min-height:40px;
+          padding:8px 14px;border-radius:var(--consent-button-radius,8px);
+          border:1px solid var(--consent-button-edge,#a78bfa);color:var(--consent-ink,#f3f4f6);background:transparent}
+        .sota-analytics-actions .allow{background:var(--consent-accent,#a78bfa);
+          border-color:var(--consent-accent,#a78bfa);color:var(--consent-accent-ink,#130b2b)}
+        .sota-analytics-actions button:focus-visible{outline:3px solid var(--consent-focus,#fff);outline-offset:3px}
       `;
       document.head.appendChild(css);
     }
@@ -100,7 +105,7 @@
     banner.setAttribute("aria-label", "Optional website analytics");
     banner.innerHTML =
       '<strong>Optional website analytics</strong>' +
-      '<p>Help us understand visits and improve School of the Ancients. With your permission, Google Analytics measures pages, traffic sources and engagement. We do not send your email or form answers to Analytics. You can change this choice under Analytics preferences.</p>' +
+      '<p>With your permission, Google Analytics measures pages, traffic sources and engagement. We do not send your email or form answers to Analytics. You can change this choice under Analytics preferences.</p>' +
       '<div class="sota-analytics-actions">' +
       '<button type="button" data-consent="no">No thanks</button>' +
       '<button type="button" class="allow" data-consent="yes">Allow analytics</button>' +
