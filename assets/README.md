@@ -30,3 +30,13 @@ HTML, CSS, and copy in this redesign were produced with AI assistance and review
 locally before publication.
 
 As of November 6, 2026, the screenshot is excluded from website deployment and the homepage no longer promotes the linked demo. Publication can resume after the depicted assets, likenesses, audio and branding have been reviewed. The original repository evidence is retained.
+
+## Technical report and overview slides
+
+`school-of-the-ancients-technical-report.pdf` (11 pages) and `school-of-the-ancients-slides.pdf` (15 slides) were prepared on December 1, 2026 to explain how the Quest 3 lesson in the public contest recording works. The homepage links to both.
+
+Their figures are frames taken from that recording, scaled to 1600 px wide, and diagrams drawn for the report. The frames show the creator's room in passthrough, an AI portrayal named for Harold R. Kaufman, and the spacecraft exhibit built in that lesson. Timings and test counts come from the project's November 2026 checkpoint notes.
+
+Text, diagrams and layout were produced with AI assistance from the project's own documentation and the recording. The rendered pages were checked before publication. The creator authorized publication to the project website on December 1, 2026.
+
+Their use does not change existing source, avatar, recording, or third-party rights. See [the website rights notice](../RIGHTS.md). No blanket asset license is added. Works cited in the report's reference list remain with their rights holders.
