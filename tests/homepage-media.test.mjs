@@ -47,6 +47,16 @@ test('the Quest footage is labelled as an AI portrayal next to the clip', () => 
   assert.match(html, /The recording shortens the wait while the exhibit is built/);
 });
 
+test('relatives of someone portrayed are told how to ask for a change or removal', () => {
+  const notes = html.slice(html.indexOf('<section class="notes" id="notes"'), html.indexOf('<section class="project-links"'));
+  assert.match(notes, /<a href="\/copyright\/#portrayals">ask us to change or remove a portrayal<\/a>/);
+  const concerns = read('copyright/index.html');
+  assert.match(concerns, /<h2 id="portrayals">Portrayals of real people<\/h2>/);
+  assert.match(concerns, /relative or authorized representative of someone portrayed/);
+  assert.match(concerns, /href="mailto:[^"?]+\?subject=Portrayal%20request"/);
+  assert.match(concerns, /We will review the request and reply/);
+});
+
 test('the six steps name moments inside the 2:59 demo', () => {
   const seeks = Array.from(html.matchAll(/<a class="chapter" href="#demo" data-seek="(\d+)">.*?Play from <\/span>(\d):(\d\d)<\/span><\/a>/g));
   assert.equal(seeks.length, 6);
