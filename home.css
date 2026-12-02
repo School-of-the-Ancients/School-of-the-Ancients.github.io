@@ -12,12 +12,16 @@ button,input,select{font:inherit}
 .wrap{width:min(1280px,calc(100% - 96px));margin:auto}
 .skip-link{position:absolute;top:12px;left:12px;padding:10px 18px;background:var(--paper);z-index:100;transform:translateY(-180%)}
 .skip-link:focus{transform:none}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .site-header{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:26px 0;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:13px;text-decoration:none;font-family:Georgia,"Times New Roman",serif;font-size:21px;line-height:1.05;letter-spacing:-.4px}
 .brand svg{width:41px;height:45px;flex-shrink:0;color:var(--accent)}
 .brand small{display:block;font-family:Inter,system-ui,sans-serif;font-size:9px;letter-spacing:2.4px;text-transform:uppercase;margin-top:7px}
 nav{display:flex;align-items:center;gap:30px;font-size:13px;font-weight:600}
 nav a{text-decoration:none}
+/* The homepage is long, so its header and waitlist button stay in view. */
+.home{scroll-padding-top:92px}
+.site-header.sticky{position:sticky;top:0;z-index:60;padding:13px 0;background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax)}
 .button{display:inline-flex;align-items:center;justify-content:center;gap:20px;min-height:48px;padding:12px 22px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--ink);border-radius:3px;transition:background .15s,color .15s}
 .button.primary{background:var(--accent);border-color:var(--accent);color:#fffaf2}
 .button.primary:hover{background:#79351f;border-color:#79351f}
@@ -61,24 +65,26 @@ h1 em{font-weight:400;color:var(--accent)}
 .section-intro h2{max-width:17em}
 .section-intro>p{max-width:350px;font-size:13px;color:var(--muted);margin:0}
 
-/* Inside a lesson: the full demo and six moments from it. */
-.demo-block{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(28px,4vw,56px);align-items:center;margin-bottom:60px;scroll-margin-top:24px}
+/* Inside a lesson: the full demo, with six steps that start it at their moment. */
+.lesson-story{padding-bottom:60px}
+.demo-block{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,3.4vw,44px);align-items:start}
 .demo-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--dark);border-radius:6px}
 .demo-film video:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.demo-lede{font-family:Georgia,"Times New Roman",serif;font-size:clamp(22px,2.1vw,28px);line-height:1.25;letter-spacing:-.4px;margin:12px 0 14px}
-.demo-notes p:not(.demo-lede){font-size:13px;color:var(--muted)}
-.story{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:46px 36px;counter-reset:step}
-.story li{counter-increment:step;min-width:0}
-.story img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--dark);border-radius:4px}
-.story h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:23px;line-height:1.2;margin:16px 0 8px}
-.story h3:before{content:counter(step,decimal-leading-zero);display:block;font-family:Inter,system-ui,sans-serif;font-size:10px;font-weight:600;letter-spacing:2px;color:var(--accent);margin-bottom:6px}
-.story p{font-size:13px;color:var(--muted);margin:0}
-.jump{margin-top:10px;min-height:40px;padding:8px 0;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font-size:12px;font-weight:600;cursor:pointer}
-.jump:before{content:"▶";margin-right:8px;font-size:9px;color:var(--accent)}
-.jump:hover{color:var(--accent);border-color:var(--accent)}
+.demo-film figcaption{font-size:12px;max-width:72ch}
+.demo-film figcaption strong{font-weight:600;color:var(--ink)}
+.chapters{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.chapters li{border-bottom:1px solid var(--line)}
+.chapter{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:13px;align-items:center;padding:9px 0;text-decoration:none;font-size:12px;line-height:1.45;color:var(--muted)}
+.chapter:hover{color:var(--muted)}
+.chapter img{display:block;width:92px;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--dark);border-radius:3px}
+.chapter strong{display:block;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:17px;line-height:1.2;color:var(--ink);margin-bottom:2px}
+.chapter-time{padding:5px 10px;border:1px solid var(--line);border-radius:999px;font-size:11px;font-weight:600;color:var(--ink);white-space:nowrap}
+.chapter-time:before{content:"▶";margin-right:6px;font-size:8px;color:var(--accent)}
+.chapter:hover strong,.chapter:hover .chapter-time{color:var(--accent)}
+.chapter:hover .chapter-time{border-color:var(--accent)}
+.chapter:focus-visible{outline-offset:2px}
 
 /* School Library: one exhibit to question and two clips. */
-.lesson-gallery{border-top:1px solid var(--line)}
 .library{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,40px);align-items:start}
 .clip .film-frame{aspect-ratio:4/3;background:#172b37}
 .clip figcaption{margin:16px 0 0}
@@ -122,13 +128,13 @@ details p,details ul{color:var(--muted)}
 details ul{padding-left:19px}
 
 /* Plain notes about what the prototype is and is not. */
-.notes{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;padding:0 0 70px;scroll-margin-top:24px}
+.notes{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;padding:0 0 34px}
 .notes h2{font-size:26px;letter-spacing:-.5px;margin:0}
 .notes ul{list-style:none;margin:0;padding:0}
 .notes li{padding:14px 0;border-top:1px solid var(--line);font-size:12px;line-height:1.65;color:var(--muted)}
 .notes li:first-child{padding-top:4px;border-top:0}
 
-.waitlist{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:70px;padding:55px;background:var(--cream);border:1px solid var(--line);border-radius:4px;scroll-margin-top:24px}
+.waitlist{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:70px;padding:55px;background:var(--cream);border:1px solid var(--line);border-radius:4px}
 .waitlist h2{font-size:46px}
 .waitlist .intro{max-width:390px;font-size:14px;color:var(--muted);margin:21px 0}
 .waitlist .small-print{font-size:10px;line-height:1.8;color:var(--muted);max-width:420px;margin-bottom:0}
@@ -148,7 +154,8 @@ details ul{padding-left:19px}
 .fallback a{font-weight:600;display:inline-block;min-height:44px;padding:10px 0}
 .project-links{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:46px 0}
 .project-links p{font-family:Georgia,serif;font-size:24px;line-height:1.3;margin:0;max-width:350px}
-.project-links .actions{gap:26px}
+.project-links .actions{gap:14px 26px;justify-content:flex-end}
+.project-links .button{gap:10px}
 .history{margin:0;padding:0 0 22px}
 .history .actions{font-size:12px;gap:24px}
 .rights-note{font-size:10px;color:var(--muted);max-width:800px;margin-bottom:26px}
@@ -157,7 +164,7 @@ footer{border-top:1px solid var(--line);padding:23px 0 30px;display:flex;justify
 footer button{background:transparent;border:0;color:inherit;padding:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font:inherit}
 
 @media(min-width:1550px){.hero{padding-top:76px;padding-bottom:60px}}
-@media(max-width:1050px){.wrap{width:calc(100% - 64px)}.hero{gap:34px}h1{font-size:53px}.hero h1{font-size:50px}.story{gap:38px 26px}.field-note{padding:38px;gap:40px}.waitlist{padding:36px;gap:36px}.availability,.notes{gap:45px}nav{gap:20px}}
-@media(max-width:900px){.wrap{width:calc(100% - 40px)}.site-header{padding:20px 0;gap:16px}.brand{font-size:17px;gap:9px}.brand svg{width:32px;height:36px}.brand small{font-size:7px;letter-spacing:1.5px}nav{gap:16px}nav .desktop-link{display:none}nav .button{font-size:11px;padding:8px 12px;min-height:40px}.hero{grid-template-columns:1fr;gap:30px;padding:36px 0 30px}.hero-question{font-size:17px}h1{font-size:clamp(46px,10vw,65px);letter-spacing:-2px;max-width:560px;margin:18px 0}.hero h1{font-size:clamp(40px,9.6vw,60px);letter-spacing:-1.9px;margin:12px 0 18px}.hero .lead{font-size:14px;max-width:520px;margin-bottom:22px}.hero .note{font-size:10px}.hero-film .film-frame{border-top-left-radius:28px}.proof{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}.section{padding:49px 0}.section-intro{display:block;margin-bottom:28px}.section-intro>p{margin-top:18px;max-width:500px}h2{font-size:36px}.demo-block{grid-template-columns:1fr;gap:22px;margin-bottom:44px}.story{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 22px}.story h3{font-size:21px}.library{grid-template-columns:repeat(2,minmax(0,1fr))}.exhibit-preview{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:0 22px;align-items:center;padding:0 22px 0 0}.exhibit-image{margin:0}.exhibit-preview figcaption{padding:16px 0}.field-note{grid-template-columns:1fr;gap:26px;padding:30px 25px}.field-note h2{font-size:34px}.availability,.notes{grid-template-columns:1fr;gap:22px}.availability .intro{max-width:500px}.notes{padding-bottom:49px}.waitlist{grid-template-columns:1fr;gap:25px;padding:30px 23px}.waitlist h2{font-size:39px}.waitlist .small-print{max-width:100%}.project-links{display:block;padding:32px 0}.project-links .actions{margin-top:19px;gap:22px}footer{flex-direction:column;gap:12px}.status-list strong{font-size:13px}}
-@media(max-width:560px){.story,.library{grid-template-columns:1fr}.story{gap:30px}.exhibit-preview{display:block;padding:0 18px 15px}.exhibit-image{margin:0 -18px}.exhibit-preview figcaption{padding:16px 0 0}.hero .actions{gap:10px}.hero .button{flex:1 1 100%}.button{padding:11px 17px}.film-tag{top:12px;right:12px;font-size:8px}.brand small{letter-spacing:1px}}
+@media(max-width:1050px){.wrap{width:calc(100% - 64px)}.hero{gap:34px}h1{font-size:53px}.hero h1{font-size:50px}.field-note{padding:38px;gap:40px}.waitlist{padding:36px;gap:36px}.availability,.notes{gap:45px}nav{gap:20px}}
+@media(max-width:900px){.wrap{width:calc(100% - 40px)}.site-header{padding:20px 0;gap:16px}.brand{font-size:17px;gap:9px}.brand svg{width:32px;height:36px}.brand small{font-size:7px;letter-spacing:1.5px}nav{gap:16px}nav .desktop-link{display:none}nav .button{font-size:11px;padding:8px 12px;min-height:40px}.hero{grid-template-columns:1fr;gap:30px;padding:36px 0 30px}.hero-question{font-size:17px}h1{font-size:clamp(46px,10vw,65px);letter-spacing:-2px;max-width:560px;margin:18px 0}.hero h1{font-size:clamp(40px,9.6vw,60px);letter-spacing:-1.9px;margin:12px 0 18px}.hero .lead{font-size:14px;max-width:520px;margin-bottom:22px}.hero .note{font-size:10px}.hero-film .film-frame{border-top-left-radius:28px}.proof{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}.section{padding:49px 0}.section-intro{display:block;margin-bottom:28px}.section-intro>p{margin-top:18px;max-width:500px}h2{font-size:36px}.site-header.sticky{padding:11px 0}.lesson-story{padding-bottom:40px}.demo-block{grid-template-columns:1fr;gap:22px}.library{grid-template-columns:repeat(2,minmax(0,1fr))}.exhibit-preview{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:0 22px;align-items:center;padding:0 22px 0 0}.exhibit-image{margin:0}.exhibit-preview figcaption{padding:16px 0}.field-note{grid-template-columns:1fr;gap:26px;padding:30px 25px}.field-note h2{font-size:34px}.availability,.notes{grid-template-columns:1fr;gap:22px}.availability .intro{max-width:500px}.notes{padding-bottom:20px}.waitlist{grid-template-columns:1fr;gap:25px;padding:30px 23px}.waitlist h2{font-size:39px}.waitlist .small-print{max-width:100%}.project-links{display:block;padding:32px 0}.project-links .actions{margin-top:19px;gap:10px 22px;justify-content:flex-start}footer{flex-direction:column;gap:12px}.status-list strong{font-size:13px}}
+@media(max-width:560px){.library{grid-template-columns:1fr}.chapter{grid-template-columns:84px minmax(0,1fr) auto;gap:11px}.chapter img{width:84px}.exhibit-preview{display:block;padding:0 18px 15px}.exhibit-image{margin:0 -18px}.exhibit-preview figcaption{padding:16px 0 0}.hero .actions{gap:10px}.hero .button{flex:1 1 100%}.button{padding:11px 17px}.film-tag{top:12px;right:12px;font-size:8px}.brand small{letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}

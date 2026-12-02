@@ -48,7 +48,7 @@ test('the Quest footage is labelled as an AI portrayal next to the clip', () => 
 });
 
 test('the six steps name moments inside the 2:59 demo', () => {
-  const seeks = Array.from(html.matchAll(/data-seek="(\d+)" hidden>Play from (\d):(\d\d)</g));
+  const seeks = Array.from(html.matchAll(/<a class="chapter" href="#demo" data-seek="(\d+)">.*?Play from <\/span>(\d):(\d\d)<\/span><\/a>/g));
   assert.equal(seeks.length, 6);
   let last = -1;
   for (const [, seconds, minute, second] of seeks) {
@@ -56,6 +56,17 @@ test('the six steps name moments inside the 2:59 demo', () => {
     assert.ok(Number(seconds) > last && Number(seconds) < 179);
     last = Number(seconds);
   }
+});
+
+test('the waitlist sits right below the demo and stays one click away', () => {
+  const at = text => { const index = html.indexOf(text); assert.notEqual(index, -1, text); return index; };
+  assert.ok(at('id="demo"') < at('id="early-access"'));
+  assert.ok(at('id="early-access"') < at('id="lesson-clips"'));
+  assert.ok(at('id="early-access"') < at('class="field-note"'));
+  assert.match(html, /<html lang="en" class="home">/);
+  assert.match(html, /<header class="site-header sticky">/);
+  assert.match(read('home.css'), /\.site-header\.sticky\{position:sticky;top:0/);
+  assert.equal(html.match(/href="#early-access"/g).length, 3);
 });
 
 test('media provenance and rights are recorded', () => {
@@ -66,11 +77,12 @@ test('media provenance and rights are recorded', () => {
 });
 
 // A small stand-in for the page, enough to run home.js.
+const prevented = {count: 0};
 function page({reduceMotion = false, saveData = false, observer = true} = {}) {
   const listeners = () => {
     const map = new Map();
     return {map, addEventListener(type, fn) { (map.get(type) ?? map.set(type, []).get(type)).push(fn); },
-      emit(type) { for (const fn of map.get(type) ?? []) fn(); }};
+      emit(type) { for (const fn of map.get(type) ?? []) fn({preventDefault() { prevented.count += 1; }}); }};
   };
   function video(attributes) {
     const events = listeners();
@@ -87,7 +99,7 @@ function page({reduceMotion = false, saveData = false, observer = true} = {}) {
   const loops = [video({'data-autoloop': '', 'data-clip-name': 'Quest lesson clip', controls: ''}), video({'data-autoloop': '', controls: ''})];
   const demo = video({controls: ''});
   const link = listeners();
-  const jump = {...listeners(), hidden: true, getAttribute: () => '36'};
+  const jump = {...listeners(), getAttribute: () => '36'};
   let observed;
   class Observer {
     constructor(callback) { observed = {callback, targets: []}; }
@@ -137,8 +149,9 @@ test('reduced motion and data saver leave clips still until asked', () => {
 test('the demo starts at a chosen step and quiets the loops', () => {
   const p = page();
   p.see(p.loops[0], true);
-  assert.equal(p.jump.hidden, false);
+  const before = prevented.count;
   p.jump.emit('click');
+  assert.equal(prevented.count, before + 1, 'the step link does not also jump the page');
   assert.equal(p.demo.paused, false);
   assert.equal(p.demo.scrolled, 1);
   assert.equal(p.loops[0].paused, true);

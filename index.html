@@ -8,7 +8,7 @@ https://github.com/School-of-the-Ancients/School-of-the-Ancients.github.io/blob/
 This notice does not override existing rights, licenses, or legal exceptions.
 -->
 <!doctype html>
-<html lang="en">
+<html lang="en" class="home">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -55,7 +55,7 @@ This notice does not override existing rights, licenses, or legal exceptions.
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="wrap">
-    <header class="site-header">
+    <header class="site-header sticky">
       <a class="brand" href="/" aria-label="School of the Ancients home">
         <svg viewBox="0 0 42 46" fill="none" aria-hidden="true"><path d="M3 15 21 4l18 11M5 18h32M8 21v16m9-16v16m8-16v16m9-16v16M5 40h32M2 44h38" stroke="currentColor" stroke-width="1.8"/><path d="M21 12v5m-3-2.5h6" stroke="currentColor"/></svg>
         <span>School of<br>the Ancients<small>A new way to explore ideas</small></span>
@@ -108,52 +108,34 @@ This notice does not override existing rights, licenses, or legal exceptions.
               <source src="/assets/quest/lesson.mp4" type="video/mp4">
               <a href="/assets/quest/lesson.mp4">Download the Quest demo (MP4, 27 MB)</a>.
             </video>
+            <figcaption><strong>The full demo · 2:59 · with sound.</strong> The recording shortens the wait while the exhibit is built, and the closing review is replayed from the saved lesson. There are no captions yet; the six steps cover the same lesson. <a href="https://devpost.com/software/school-of-the-ancients-t275sh">View the competition entry</a></figcaption>
           </figure>
-          <div class="demo-notes">
-            <span class="eyebrow">The full demo · 2:59 · with sound</span>
-            <p class="demo-lede">One lesson on a Meta Quest 3, from the first question to the finished quest.</p>
-            <p>The recording shortens the wait while the exhibit is built, and the closing review is replayed from the saved lesson. There are no captions yet; the six steps below cover the same lesson.</p>
-            <a class="text-link" href="https://devpost.com/software/school-of-the-ancients-t275sh">View the competition entry <span aria-hidden="true">↗</span></a>
-          </div>
+          <ol class="chapters" aria-label="Six steps in the demo">
+            <li><a class="chapter" href="#demo" data-seek="0"><img src="/assets/quest/step-ask.webp" width="800" height="450" loading="lazy" alt=""><span class="chapter-text"><strong>Ask out loud</strong> Speak or type a question, or open a finished exhibit from the School Library.</span><span class="chapter-time"><span class="visually-hidden">Play from </span>0:00</span></a></li>
+            <li><a class="chapter" href="#demo" data-seek="18"><img src="/assets/quest/step-professor.webp" width="800" height="450" loading="lazy" alt=""><span class="chapter-text"><strong>A professor arrives</strong> An AI portrayal of a historical figure answers by voice. This took 25 to 34 seconds.</span><span class="chapter-time"><span class="visually-hidden">Play from </span>0:18</span></a></li>
+            <li><a class="chapter" href="#demo" data-seek="36"><img src="/assets/quest/step-build.webp" width="800" height="450" loading="lazy" alt=""><span class="chapter-text"><strong>The exhibit is built</strong> A placeholder marks the spot while Blender makes the model. The professor can ask what you expect to see.</span><span class="chapter-time"><span class="visually-hidden">Play from </span>0:36</span></a></li>
+            <li><a class="chapter" href="#demo" data-seek="62"><img src="/assets/quest/step-exhibit.webp" width="800" height="450" loading="lazy" alt=""><span class="chapter-text"><strong>It lands on the table</strong> The finished model sits on a lesson table anchored to your floor. New exhibits took 98 to 203 seconds.</span><span class="chapter-time"><span class="visually-hidden">Play from </span>1:02</span></a></li>
+            <li><a class="chapter" href="#demo" data-seek="88"><img src="/assets/quest/step-point.webp" width="800" height="450" loading="lazy" alt=""><span class="chapter-text"><strong>Point at a part</strong> Pinch to select a part and ask how it works. The professor points too, and each pointer is labelled.</span><span class="chapter-time"><span class="visually-hidden">Play from </span>1:28</span></a></li>
+            <li><a class="chapter" href="#demo" data-seek="160"><img src="/assets/quest/step-review.webp" width="800" height="450" loading="lazy" alt=""><span class="chapter-text"><strong>Explain it, then choose what’s next</strong> Explain what you notice in your own words. The lesson awards XP and offers follow-up questions.</span><span class="chapter-time"><span class="visually-hidden">Play from </span>2:40</span></a></li>
+          </ol>
         </div>
-        <ol class="story">
-          <li>
-            <img src="/assets/quest/step-ask.webp" width="800" height="450" loading="lazy" alt="A floating panel in a living room reads “Ask anything of any historical figure.”">
-            <h3>Ask out loud</h3>
-            <p>Speak or type your own question. For a ready-made start, open a finished exhibit from the School Library with its original question.</p>
-            <button type="button" class="jump" data-seek="0" hidden>Play from 0:00</button>
-          </li>
-          <li>
-            <img src="/assets/quest/step-professor.webp" width="800" height="450" loading="lazy" alt="An AI professor avatar in a dark coat stands in the living room beside a conversation panel.">
-            <h3>A professor arrives</h3>
-            <p>An AI portrayal of a historical figure appears in your room and answers by voice. Across three new lessons this took 25 to 34 seconds.</p>
-            <button type="button" class="jump" data-seek="18" hidden>Play from 0:18</button>
-          </li>
-          <li>
-            <img src="/assets/quest/step-build.webp" width="800" height="450" loading="lazy" alt="A glowing teal placeholder sits on a table under a “Building your display” label.">
-            <h3>The exhibit is built</h3>
-            <p>A glowing placeholder marks the spot while Blender makes the model. While a new model is being built, the professor can ask what you expect to see.</p>
-            <button type="button" class="jump" data-seek="36" hidden>Play from 0:36</button>
-          </li>
-          <li>
-            <img src="/assets/quest/step-exhibit.webp" width="800" height="450" loading="lazy" alt="A small spacecraft with blue solar wings rests on the table. A label reads “Professor: Rear engine, gridded xenon ion thruster.”">
-            <h3>It lands on the table</h3>
-            <p>The finished model replaces the placeholder on a lesson table anchored to your floor. New exhibits took 98 to 203 seconds. Walk around it and look closer.</p>
-            <button type="button" class="jump" data-seek="62" hidden>Play from 1:02</button>
-          </li>
-          <li>
-            <img src="/assets/quest/step-point.webp" width="800" height="450" loading="lazy" alt="The professor’s arm and the learner’s hand both point at the spacecraft’s xenon tank. Labels name the part each one has picked.">
-            <h3>Point at a part</h3>
-            <p>Pinch to select a part and ask how it works. The professor points too, and each pointer is labelled with the part it has picked.</p>
-            <button type="button" class="jump" data-seek="88" hidden>Play from 1:28</button>
-          </li>
-          <li>
-            <img src="/assets/quest/step-review.webp" width="800" height="450" loading="lazy" alt="A panel beside the professor reads “Goal complete, +35 XP, Level up, Level 4.”">
-            <h3>Explain it, then choose what’s next</h3>
-            <p>Explain what you notice in your own words. The lesson tracks objectives across the conversation, awards XP, and offers follow-up questions based on what you explored.</p>
-            <button type="button" class="jump" data-seek="160" hidden>Play from 2:40</button>
-          </li>
-        </ol>
+      </section>
+      <section class="waitlist" id="early-access" aria-labelledby="waitlist-title">
+        <div><span class="eyebrow status-dot">For the curious</span><h2 id="waitlist-title">Join the early-access waitlist</h2><p class="intro">Join the waitlist for early-access invitations and occasional project updates. Bring your questions. We’ll let you know as the next stage opens up.</p><p class="small-print">Signups are collected through Tally and stored in a private Google Sheet. They are used only for these updates and are not shared publicly. You can opt out by replying to any email or asking to be removed. Read our <a href="/privacy/">privacy notice</a> before signing up. Optional Google Analytics runs only with your consent; change that choice under Analytics preferences.</p></div>
+        <div class="waitlist-form">
+          <div class="field"><label for="waitlist-age">Your age range</label>
+          <select id="waitlist-age" aria-describedby="waitlist-age-note"><option value="">Choose your age range</option><option value="under18">Under 18</option><option value="18+">18 or older</option></select></div>
+          <p id="waitlist-age-note" role="status">You must be 18 or older to join the waitlist or create a School account.</p>
+          <p id="waitlist-disclosure">The signup form is hosted by Tally. Loading it connects your browser to Tally, which receives connection information such as your IP address. This choice is separate from optional website analytics.</p>
+          <button class="button primary" id="load-waitlist" type="button" disabled aria-controls="waitlist-embed">Load signup form</button>
+          <p id="waitlist-status" role="status"></p>
+          <div class="embed" id="waitlist-embed" hidden>
+            <iframe data-tally-src="https://tally.so/embed/o99kJN?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1" loading="lazy" width="100%" height="500" title="School of the Ancients early-access waitlist" referrerpolicy="no-referrer"></iframe>
+          </div>
+          <p class="fallback" id="waitlist-direct" hidden>Or <a target="_blank" rel="noopener noreferrer">open the form on Tally</a>. That also connects you to Tally.</p>
+          <p id="waitlist-help">Enable JavaScript to use the age screen, or <a href="mailto:matt@schooloftheancients.com">email us for waitlist help</a>.</p>
+          <script defer src="/waitlist.js?v=18"></script>
+        </div>
       </section>
       <section class="section lesson-gallery" id="lesson-clips" aria-labelledby="lesson-clips-title">
         <div class="section-intro">
@@ -234,24 +216,7 @@ This notice does not override existing rights, licenses, or legal exceptions.
           <li>Exhibit preparation takes time; this is a working prototype.</li>
         </ul>
       </section>
-      <section class="waitlist" id="early-access" aria-labelledby="waitlist-title">
-        <div><span class="eyebrow status-dot">For the curious</span><h2 id="waitlist-title">Join the early-access waitlist</h2><p class="intro">Join the waitlist for early-access invitations and occasional project updates. Bring your questions. We’ll let you know as the next stage opens up.</p><p class="small-print">Signups are collected through Tally and stored in a private Google Sheet. They are used only for these updates and are not shared publicly. You can opt out by replying to any email or asking to be removed. Read our <a href="/privacy/">privacy notice</a> before signing up. Optional Google Analytics runs only with your consent; change that choice under Analytics preferences.</p></div>
-        <div class="waitlist-form">
-          <div class="field"><label for="waitlist-age">Your age range</label>
-          <select id="waitlist-age" aria-describedby="waitlist-age-note"><option value="">Choose your age range</option><option value="under18">Under 18</option><option value="18+">18 or older</option></select></div>
-          <p id="waitlist-age-note" role="status">You must be 18 or older to join the waitlist or create a School account.</p>
-          <p id="waitlist-disclosure">The signup form is hosted by Tally. Loading it connects your browser to Tally, which receives connection information such as your IP address. This choice is separate from optional website analytics.</p>
-          <button class="button primary" id="load-waitlist" type="button" disabled aria-controls="waitlist-embed">Load signup form</button>
-          <p id="waitlist-status" role="status"></p>
-          <div class="embed" id="waitlist-embed" hidden>
-            <iframe data-tally-src="https://tally.so/embed/o99kJN?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1" loading="lazy" width="100%" height="500" title="School of the Ancients early-access waitlist" referrerpolicy="no-referrer"></iframe>
-          </div>
-          <p class="fallback" id="waitlist-direct" hidden>Or <a target="_blank" rel="noopener noreferrer">open the form on Tally</a>. That also connects you to Tally.</p>
-          <p id="waitlist-help">Enable JavaScript to use the age screen, or <a href="mailto:matt@schooloftheancients.com">email us for waitlist help</a>.</p>
-          <script defer src="/waitlist.js?v=18"></script>
-        </div>
-      </section>
-      <section class="project-links" aria-label="Follow the project"><p>Ancient curiosity.<br>New possibilities.</p><div class="actions"><a class="text-link" href="/history/original-vision.html">Our original vision ↗</a><a class="text-link" href="/blog/">Journal ↗</a><a class="text-link" href="/assets/school-of-the-ancients-technical-report.pdf">Technical report (PDF) ↗</a><a class="text-link" href="https://github.com/School-of-the-Ancients" target="_blank" rel="noopener">GitHub ↗</a><a class="text-link" href="mailto:matt@schooloftheancients.com">Email the creator ↗</a></div></section>
+      <section class="project-links" aria-label="Follow the project"><p>Ancient curiosity.<br>New possibilities.</p><div class="actions"><a class="button primary" href="#early-access" data-analytics-event="waitlist_interest" data-analytics-location="closing">Join the waitlist <span aria-hidden="true">↑</span></a><a class="text-link" href="/history/original-vision.html">Our original vision ↗</a><a class="text-link" href="/blog/">Journal ↗</a><a class="text-link" href="/assets/school-of-the-ancients-technical-report.pdf">Technical report (PDF) ↗</a><a class="text-link" href="https://github.com/School-of-the-Ancients" target="_blank" rel="noopener">GitHub ↗</a><a class="text-link" href="mailto:matt@schooloftheancients.com">Email the creator ↗</a></div></section>
       <details class="history"><summary>Earlier prototypes &amp; project history</summary><p>The alpha, beta and original VR projects show earlier stages. The current Professor experience builds on that work and our dynamic creation platform. Development repositories are private while the project is refined; contact the creator about collaboration and source access.</p><div class="actions"><a href="/history/prototypes.html#beta" target="_blank" rel="noopener">Earlier SoTA Beta ↗</a><a href="/history/prototypes.html#alpha" target="_blank" rel="noopener">Earlier SoTA Alpha ↗</a><a href="/history/original-vision.html">Original project vision ↗</a></div></details>
       <p class="rights-note">Source access is by arrangement. Existing valid licenses for previously distributed code and assets remain unchanged; third-party materials and services have their own terms.</p>
     </main>
